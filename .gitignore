@@ -1,0 +1,16 @@
+# Build outputs
+build/
+*.class
+
+# Local runtime data & received user files
+received_files/
+config.json
+.landrop-state.json
+*.part
+
+# Logs & OS/IDE files
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
