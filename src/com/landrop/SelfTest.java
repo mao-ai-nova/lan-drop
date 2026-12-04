@@ -33,6 +33,7 @@ public class SelfTest {
         testJsonUtils();
         testQrCodeGenerator();
         testNetworkUtils();
+        testGeoIpUtils();
         testFileNameSanitization();
         testEndToEndHttpAndSse();
         System.out.println("ALL TESTS PASSED!");
@@ -216,6 +217,48 @@ public class SelfTest {
         System.out.println("[PASS] Sanitization & Unique Collision");
     }
 
+    private static void testGeoIpUtils() {
+        assertEquals("zh", GeoIpUtils.mapCountryCodeToLanguage("CN"), "CN -> zh");
+        assertEquals("zh", GeoIpUtils.mapCountryCodeToLanguage("hk"), "hk -> zh");
+        assertEquals("zh", GeoIpUtils.mapCountryCodeToLanguage("MO"), "MO -> zh");
+        assertEquals("zh", GeoIpUtils.mapCountryCodeToLanguage("TW"), "TW -> zh");
+        assertEquals("en", GeoIpUtils.mapCountryCodeToLanguage("US"), "US -> en");
+        assertEquals("en", GeoIpUtils.mapCountryCodeToLanguage("JP"), "JP -> en");
+        assertEquals("en", GeoIpUtils.mapCountryCodeToLanguage("GB"), "GB -> en");
+        assertEquals("en", GeoIpUtils.mapCountryCodeToLanguage("SG"), "SG -> en");
+        assertEquals("en", GeoIpUtils.mapCountryCodeToLanguage("DE"), "DE -> en");
+        assertEquals("", GeoIpUtils.mapCountryCodeToLanguage(""), "Empty -> empty");
+        assertEquals("", GeoIpUtils.mapCountryCodeToLanguage(null), "Null -> empty");
+
+        GeoIpUtils.GeoResult r1 = GeoIpUtils.parseProviderResponse("ip-api",
+            "{\"status\":\"success\",\"country\":\"China\",\"countryCode\":\"CN\",\"query\":\"1.2.3.4\"}");
+        assertTrue(r1 != null && r1.detected, "ip-api success parsed");
+        assertEquals("CN", r1.countryCode, "ip-api countryCode");
+        assertEquals("zh", r1.language, "ip-api zh");
+        assertEquals("1.2.3.4", r1.ip, "ip-api ip");
+
+        GeoIpUtils.GeoResult r1Fail = GeoIpUtils.parseProviderResponse("ip-api",
+            "{\"status\":\"fail\",\"message\":\"private range\"}");
+        assertEquals(null, r1Fail, "ip-api fail returns null");
+
+        GeoIpUtils.GeoResult r2 = GeoIpUtils.parseProviderResponse("ipwho",
+            "{\"ip\":\"13.197.44.40\",\"success\":true,\"country\":\"Japan\",\"country_code\":\"JP\"}");
+        assertTrue(r2 != null && r2.detected, "ipwho success parsed");
+        assertEquals("JP", r2.countryCode, "ipwho countryCode");
+        assertEquals("en", r2.language, "ipwho en");
+
+        GeoIpUtils.GeoResult r2Fail = GeoIpUtils.parseProviderResponse("ipwho", "{\"success\":false}");
+        assertEquals(null, r2Fail, "ipwho fail returns null");
+
+        GeoIpUtils.GeoResult r3 = GeoIpUtils.parseProviderResponse("country.is",
+            "{\"ip\":\"8.8.8.8\",\"country\":\"US\"}");
+        assertTrue(r3 != null && r3.detected, "country.is parsed");
+        assertEquals("US", r3.countryCode, "country.is code");
+        assertEquals("en", r3.language, "country.is en");
+
+        System.out.println("[PASS] GeoIpUtils");
+    }
+
     private static void testEndToEndHttpAndSse() throws Exception {
         Path tempBase = Files.createTempDirectory("landrop-e2e-");
         Path webDir = Paths.get("web").toAbsolutePath().normalize();
@@ -262,17 +305,26 @@ public class SelfTest {
             // Static assets
             HttpResult rootRes = httpGet(baseUrl + "/");
             assertEquals(200, rootRes.status, "GET /");
-            assertTrue(rootRes.bodyAsString().contains("局域网快传"), "HTML title present");
+            String rootHtml = rootRes.bodyAsString();
+            assertTrue(rootHtml.contains("局域网快传"), "HTML title present");
+            assertTrue(rootHtml.contains("langSelect"), "Language selector present");
+            assertTrue(rootHtml.contains("geoStatusRow"), "GeoIP status row present");
 
             assertEquals(200, httpGet(baseUrl + "/style.css").status, "GET /style.css");
             assertEquals(200, httpGet(baseUrl + "/app.js").status, "GET /app.js");
 
-            // Info & QR
+            // Info, GeoIP & QR
             HttpResult infoRes = httpGet(baseUrl + "/api/info");
             assertEquals(200, infoRes.status, "GET /api/info");
             Map<String, Object> info = JsonUtils.parseObject(infoRes.bodyAsString());
             assertEquals(Boolean.TRUE, info.get("isLocalPc"), "isLocalPc true");
             assertTrue(((String) info.get("recommendedUrl")).startsWith("http://"), "recommendedUrl present");
+            assertTrue(info.get("geo") instanceof Map, "geo object present in /api/info");
+
+            HttpResult geoRes = httpGet(baseUrl + "/api/geo");
+            assertEquals(200, geoRes.status, "GET /api/geo");
+            Map<String, Object> geoMap = JsonUtils.parseObject(geoRes.bodyAsString());
+            assertTrue(geoMap.containsKey("detected"), "GET /api/geo contains detected flag");
 
             HttpResult qrRes = httpGet(baseUrl + "/api/qrcode?text=" + URLEncoder.encode("http://192.168.71.205:8899", "UTF-8"));
             assertEquals(200, qrRes.status, "GET /api/qrcode");

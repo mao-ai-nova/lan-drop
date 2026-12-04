@@ -9,6 +9,7 @@
 - **自动落盘电脑目录**：手机上传完成后，文件直接流式写入电脑指定接收目录（默认 `received_files/`），支持同名自动编号防覆盖，电脑端通过 SSE 实时收到新文件提醒与声音提示，无需二次手动点击保存。
 - **双向同步与媒体预览**：支持电脑把文件拖进网页或目录发回手机；内置图片、视频（支持 HTTP Range 拖动进度条）、音频、PDF、纯文本在线预览。
 - **文本/链接秒传**：支持手机与电脑之间快速互传文字、网址、口令并一键复制。
+- **中英文双语与公网 IP 自动切换**：支持简体中文 / English 实时切换，默认根据用户公网 IP 所在国家/地区自动识别语言（中国大陆及港澳台自动中文，海外自动英文，纯离线时平滑回退到浏览器语言）。
 
 ---
 
@@ -66,4 +67,15 @@ java "-Dfile.encoding=UTF-8" -cp build com.landrop.SelfTest
 ## 开源协议
 
 本项目基于 [MIT License](LICENSE) 开源。
+
+---
+
+## English Overview
+
+**LAN Drop** is a zero-dependency local-network file transfer tool powered by pure Java 8 and responsive HTML5/CSS3/ES6. Both desktop and mobile (iPhone Safari / Android Chrome / WeChat) share the same adaptive web UI:
+
+- **Scan & Send**: Generates an offline SVG QR code locally and prioritizes real Wi-Fi/LAN adapters over virtual interfaces.
+- **Auto-Save to PC Folder**: Files uploaded from phones stream directly into the chosen Windows folder with collision-safe renaming and real-time SSE notifications.
+- **Bilingual (ZH / EN) with Public IP Auto-Detection**: Automatically switches between Chinese (`CN`/`HK`/`MO`/`TW`) and English (other regions) based on public IP geolocation, with instant manual toggle (`Auto (IP)` / `中文` / `English`) and browser-language fallback when offline.
+- **Quick Start**: Run `启动文件传输工具.bat` (or compile via `build.bat` and launch `java -Dfile.encoding=UTF-8 -cp build com.landrop.LanDropServer --open-browser`).
 

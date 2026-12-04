@@ -184,6 +184,16 @@ public class LanDropServer {
         server.createContext("/", new RootRouter());
         server.start();
 
+        System.setProperty("java.net.useSystemProxies", "true");
+        GeoIpUtils.warmUpAsync(new java.util.function.Consumer<GeoIpUtils.GeoResult>() {
+            @Override
+            public void accept(GeoIpUtils.GeoResult geo) {
+                if (geo != null && geo.detected) {
+                    broadcastEvent("geo_updated", geo.toMap());
+                }
+            }
+        });
+
         heartbeatExecutor = Executors.newSingleThreadScheduledExecutor();
         heartbeatExecutor.scheduleAtFixedRate(new Runnable() {
             @Override
@@ -521,6 +531,8 @@ public class LanDropServer {
                     serveStatic(exchange, "app.js", "application/javascript; charset=UTF-8");
                 } else if ("GET".equals(method) && "/api/info".equals(path)) {
                     handleInfo(exchange);
+                } else if ("GET".equals(method) && "/api/geo".equals(path)) {
+                    handleGeo(exchange);
                 } else if ("GET".equals(method) && "/api/qrcode".equals(path)) {
                     handleQrCode(exchange);
                 } else if ("GET".equals(method) && "/api/events".equals(path)) {
@@ -606,8 +618,31 @@ public class LanDropServer {
         info.put("soundEnabled", soundEnabled);
         info.put("detectedDevice", detectDeviceLabel(ua));
         info.put("isWeChat", ua != null && ua.contains("MicroMessenger"));
+        info.put("geo", GeoIpUtils.getGeo(false, 1200L).toMap());
+        info.put("acceptLanguage", detectAcceptLanguage(exchange.getRequestHeaders().getFirst("Accept-Language")));
 
         sendJson(exchange, 200, info);
+    }
+
+    private void handleGeo(HttpExchange exchange) throws IOException {
+        Map<String, String> query = parseQuery(exchange.getRequestURI().getRawQuery());
+        boolean refresh = "1".equals(query.get("refresh")) || "true".equalsIgnoreCase(query.get("refresh"));
+        GeoIpUtils.GeoResult geo = GeoIpUtils.getGeo(refresh, refresh ? 5000L : 1200L);
+        if (refresh && geo.detected) {
+            broadcastEvent("geo_updated", geo.toMap());
+        }
+        sendJson(exchange, 200, geo.toMap());
+    }
+
+    private static String detectAcceptLanguage(String header) {
+        if (header == null || header.trim().isEmpty()) {
+            return "";
+        }
+        String lower = header.toLowerCase(Locale.ROOT);
+        if (lower.contains("zh")) {
+            return "zh";
+        }
+        return "en";
     }
 
     private void handleQrCode(HttpExchange exchange) throws IOException {

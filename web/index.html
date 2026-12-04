@@ -21,27 +21,33 @@
             </svg>
           </div>
           <div class="brand-text">
-            <div class="brand-title">局域网快传 <span class="brand-sub">LAN Drop</span></div>
-            <div class="brand-host" id="hostLabel">正在连接服务...</div>
+            <div class="brand-title"><span data-i18n="brandTitle">局域网快传</span> <span class="brand-sub">LAN Drop</span></div>
+            <div class="brand-host" id="hostLabel" data-i18n="connectingService">正在连接服务...</div>
           </div>
         </div>
 
         <div class="topbar-actions">
-          <div class="status-pill" id="sseStatusPill" title="实时同步状态">
+          <div class="status-pill" id="sseStatusPill" data-i18n-title="sseStatusTitle" title="实时同步状态">
             <span class="status-dot"></span>
-            <span id="sseStatusText">连接中</span>
+            <span id="sseStatusText" data-i18n="statusConnecting">连接中</span>
             <span class="client-count" id="clientCountBadge"></span>
           </div>
 
-          <button type="button" class="icon-btn device-btn" id="deviceNameBtn" title="修改当前设备显示名称">
-            <span class="device-tag-label" id="deviceNameLabel">本设备</span>
+          <select class="lang-select" id="langSelect" aria-label="Language" title="语言 / Language">
+            <option value="auto" id="langOptAuto">🌐 自动 (IP)</option>
+            <option value="zh">中文</option>
+            <option value="en">English</option>
+          </select>
+
+          <button type="button" class="icon-btn device-btn" id="deviceNameBtn" data-i18n-title="deviceBtnTitle" title="修改当前设备显示名称">
+            <span class="device-tag-label" id="deviceNameLabel" data-i18n="defaultDevice">本设备</span>
           </button>
 
-          <button type="button" class="icon-btn" id="soundToggleBtn" title="切换新文件提示音" aria-label="提示音开关">
+          <button type="button" class="icon-btn" id="soundToggleBtn" data-i18n-title="soundBtnTitle" title="切换新文件提示音" aria-label="Sound">
             <span id="soundIcon">🔔</span>
           </button>
 
-          <button type="button" class="icon-btn" id="themeToggleBtn" title="切换深浅色主题" aria-label="切换主题">
+          <button type="button" class="icon-btn" id="themeToggleBtn" data-i18n-title="themeBtnTitle" title="切换深浅色主题" aria-label="Theme">
             <span id="themeIcon">🌙</span>
           </button>
         </div>
@@ -50,31 +56,31 @@
 
     <!-- 微信浏览器下载提示 -->
     <div class="wechat-banner hidden" id="wechatBanner">
-      <span>当前在微信内置浏览器中打开，上传文件可直接使用；如需下载保存文件至手机本地，建议点击右上角「···」选择在系统浏览器打开。</span>
+      <span data-i18n="wechatBanner">当前在微信内置浏览器中打开，上传文件可直接使用；如需下载保存文件至手机本地，建议点击右上角「···」选择在系统浏览器打开。</span>
     </div>
 
     <!-- 主内容双栏自适应布局 -->
     <main class="main-grid">
       <!-- 左侧边栏（移动端为上传优先区 + 可折叠扫码区） -->
       <aside class="sidebar">
-        <!-- 上传核心卡片（移动端 CSS order 置顶） -->
+        <!-- 上传核心卡片 -->
         <section class="card upload-card" id="uploadCard">
           <div class="card-header">
-            <h2>发送文件</h2>
-            <span class="hint-chip">支持大视频 · 原画无压缩</span>
+            <h2 data-i18n="sendFilesTitle">发送文件</h2>
+            <span class="hint-chip" data-i18n="sendFilesChip">支持大视频 · 原画无压缩</span>
           </div>
 
           <div class="drop-zone" id="dropZone">
             <div class="drop-zone-icon" aria-hidden="true">📲</div>
-            <div class="drop-zone-title" id="dropZoneTitle">选择手机上的照片、视频或文件</div>
-            <div class="drop-zone-sub" id="dropZoneSub">支持多选批量上传，直接同步到电脑接收目录</div>
+            <div class="drop-zone-title" id="dropZoneTitle" data-i18n="dropTitlePhone">选择手机上的照片、视频或文件</div>
+            <div class="drop-zone-sub" id="dropZoneSub" data-i18n="dropSubPhone">支持多选批量上传，直接同步到电脑接收目录</div>
 
             <div class="upload-btn-group">
               <label class="btn btn-primary btn-lg upload-trigger" for="mediaInput">
-                <span>🖼️ 选照片 / 视频</span>
+                <span data-i18n="pickMediaBtn">🖼️ 选照片 / 视频</span>
               </label>
               <label class="btn btn-secondary btn-lg upload-trigger" for="fileInput">
-                <span>📁 选任意文件</span>
+                <span data-i18n="pickAnyFileBtn">📁 选任意文件</span>
               </label>
             </div>
 
@@ -86,7 +92,7 @@
           <div class="upload-queue hidden" id="uploadQueueBox">
             <div class="queue-header">
               <span id="queueSummaryText">准备上传...</span>
-              <button type="button" class="text-btn" id="clearDoneQueueBtn">清除已完成</button>
+              <button type="button" class="text-btn" id="clearDoneQueueBtn" data-i18n="clearDoneBtn">清除已完成</button>
             </div>
             <div class="queue-list" id="uploadQueueList"></div>
           </div>
@@ -95,49 +101,54 @@
         <!-- 文本/链接快传卡片 -->
         <section class="card text-send-card">
           <div class="card-header">
-            <h2>快传文字 / 链接</h2>
-            <span class="hint-chip">即时同步剪贴板</span>
+            <h2 data-i18n="sendTextTitle">快传文字 / 链接</h2>
+            <span class="hint-chip" data-i18n="sendTextChip">即时同步剪贴板</span>
           </div>
           <form class="text-send-form" id="textSendForm">
-            <textarea id="textSendInput" rows="2" placeholder="输入或粘贴要发给电脑/手机的文字、网址、口令..."></textarea>
+            <textarea id="textSendInput" rows="2" data-i18n-placeholder="textInputPlaceholder" placeholder="输入或粘贴要发给电脑/手机的文字、网址、口令..."></textarea>
             <div class="text-send-actions">
-              <button type="submit" class="btn btn-primary btn-sm">发送文字</button>
+              <button type="submit" class="btn btn-primary btn-sm" data-i18n="sendTextBtn">发送文字</button>
             </div>
           </form>
         </section>
 
-        <!-- 手机扫码连接卡片（桌面端常驻展开，移动端默认折叠） -->
+        <!-- 手机扫码连接卡片 -->
         <section class="card qr-card" id="qrCard">
           <div class="card-header qr-header">
-            <h2>手机扫码连接</h2>
-            <button type="button" class="text-btn mobile-only" id="toggleQrMobileBtn">展开二维码</button>
+            <h2 data-i18n="qrTitle">手机扫码连接</h2>
+            <button type="button" class="text-btn mobile-only" id="toggleQrMobileBtn" data-i18n="expandQr">展开二维码</button>
           </div>
 
           <div class="qr-body" id="qrBody">
             <div class="qr-box">
-              <img id="qrImage" src="" alt="手机扫码访问二维码">
+              <img id="qrImage" src="" alt="QR Code">
             </div>
 
             <div class="url-row">
-              <code class="lan-url" id="lanUrlText">加载中...</code>
-              <button type="button" class="btn btn-secondary btn-xs" id="copyUrlBtn">复制</button>
+              <code class="lan-url" id="lanUrlText">...</code>
+              <button type="button" class="btn btn-secondary btn-xs" id="copyUrlBtn" data-i18n="copyBtn">复制</button>
             </div>
 
             <div class="iface-select-wrap" id="ifaceSelectWrap">
-              <label for="ifaceSelect">局域网网卡：</label>
+              <label for="ifaceSelect" data-i18n="lanAdapterLabel">局域网网卡：</label>
               <select id="ifaceSelect"></select>
             </div>
 
-            <p class="qr-tips">
+            <div class="geo-status-row" id="geoStatusRow">
+              <span class="geo-status-text" id="geoStatusText">正在检测公网 IP 语言...</span>
+              <button type="button" class="geo-refresh-btn" id="refreshGeoBtn" data-i18n-title="refreshGeoTitle" title="重新检测公网 IP">↻</button>
+            </div>
+
+            <p class="qr-tips" data-i18n-html="qrTipsHtml">
               手机与电脑连接<strong>同一个 Wi-Fi</strong>，用 iPhone 相机、安卓相机或微信扫一扫即可打开。
             </p>
 
             <details class="troubleshoot-box">
-              <summary>手机扫不出来或打不开？点此排查</summary>
+              <summary data-i18n="troubleshootSummary">手机扫不出来或打不开？点此排查</summary>
               <ul>
-                <li>确认手机和电脑在同一局域网（未开启隔离的访客 Wi-Fi）。</li>
-                <li>若上方下拉有多个 IP，可切换尝试 <code>192.168.x.x</code> 开头的 Wi-Fi 地址。</li>
-                <li>若电脑开启了防火墙拦截，请右键运行目录中的 <code>配置防火墙放行.bat</code>。</li>
+                <li data-i18n="troubleshoot1">确认手机和电脑在同一局域网（未开启隔离的访客 Wi-Fi）。</li>
+                <li data-i18n-html="troubleshoot2Html">若上方下拉有多个 IP，可切换尝试 <code>192.168.x.x</code> 开头的 Wi-Fi 地址。</li>
+                <li data-i18n-html="troubleshoot3Html">若电脑开启了防火墙拦截，请右键运行目录中的 <code>配置防火墙放行.bat</code>。</li>
               </ul>
             </details>
           </div>
@@ -146,26 +157,26 @@
         <!-- 电脑本机接收控制卡片（仅本机访问可见） -->
         <section class="card pc-settings-card hidden" id="pcSettingsCard">
           <div class="card-header">
-            <h2>电脑接收目录</h2>
-            <span class="hint-chip local-chip">本机控制</span>
+            <h2 data-i18n="pcDirTitle">电脑接收目录</h2>
+            <span class="hint-chip local-chip" data-i18n="localControlChip">本机控制</span>
           </div>
 
           <div class="save-dir-box">
-            <div class="save-dir-label">已接收文件自动保存至：</div>
+            <div class="save-dir-label" data-i18n="saveDirLabel">已接收文件自动保存至：</div>
             <div class="save-dir-path" id="saveDirText" title=""></div>
           </div>
 
           <div class="pc-btn-row">
-            <button type="button" class="btn btn-primary btn-sm" id="openFolderBtn">📂 打开接收文件夹</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="pickFolderBtn">更改目录</button>
-            <button type="button" class="btn btn-ghost btn-sm" id="editFolderBtn" title="手动输入路径">手动输入</button>
+            <button type="button" class="btn btn-primary btn-sm" id="openFolderBtn" data-i18n="openFolderBtn">📂 打开接收文件夹</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="pickFolderBtn" data-i18n="pickFolderBtn">更改目录</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="editFolderBtn" data-i18n="editFolderBtn" data-i18n-title="editFolderTitle" title="手动输入路径">手动输入</button>
           </div>
 
           <label class="switch-row" for="autoDownloadToggle">
-            <span>新文件自动触发浏览器下载</span>
+            <span data-i18n="autoDownloadLabel">新文件自动触发浏览器下载</span>
             <input type="checkbox" id="autoDownloadToggle">
           </label>
-          <p class="pc-setting-note">文件默认已直接写入上方电脑目录，通常无需再重复触发浏览器下载。</p>
+          <p class="pc-setting-note" data-i18n="autoDownloadNote">文件默认已直接写入上方电脑目录，通常无需再重复触发浏览器下载。</p>
         </section>
       </aside>
 
@@ -176,7 +187,7 @@
           <div class="live-incoming-list" id="liveIncomingList"></div>
           <div class="unread-banner hidden" id="unreadBanner">
             <span id="unreadBannerText">收到 1 个新文件</span>
-            <button type="button" class="btn btn-secondary btn-xs" id="markAllReadBtn">全部标为已读</button>
+            <button type="button" class="btn btn-secondary btn-xs" id="markAllReadBtn" data-i18n="markAllReadBtn">全部标为已读</button>
           </div>
         </div>
 
@@ -184,20 +195,20 @@
         <section class="card files-card">
           <div class="files-toolbar">
             <div class="files-title-row">
-              <h2>已同步文件 <span class="count-badge" id="filesTotalCount">0</span></h2>
-              <button type="button" class="btn btn-ghost btn-xs" id="refreshBtn" title="与电脑接收目录重新同步">↻ 刷新同步</button>
+              <h2><span data-i18n="syncedFilesTitle">已同步文件</span> <span class="count-badge" id="filesTotalCount">0</span></h2>
+              <button type="button" class="btn btn-ghost btn-xs" id="refreshBtn" data-i18n="refreshSyncBtn" data-i18n-title="refreshSyncTitle" title="与电脑接收目录重新同步">↻ 刷新同步</button>
             </div>
 
             <div class="filter-bar">
               <div class="filter-tabs" id="filterTabs">
-                <button type="button" class="tab active" data-filter="all">全部</button>
-                <button type="button" class="tab" data-filter="image">图片</button>
-                <button type="button" class="tab" data-filter="video">视频</button>
-                <button type="button" class="tab" data-filter="doc">文档</button>
-                <button type="button" class="tab" data-filter="other">其他</button>
+                <button type="button" class="tab active" data-filter="all" data-i18n="filterAll">全部</button>
+                <button type="button" class="tab" data-filter="image" data-i18n="filterImage">图片</button>
+                <button type="button" class="tab" data-filter="video" data-i18n="filterVideo">视频</button>
+                <button type="button" class="tab" data-filter="doc" data-i18n="filterDoc">文档</button>
+                <button type="button" class="tab" data-filter="other" data-i18n="filterOther">其他</button>
               </div>
               <div class="search-wrap">
-                <input type="search" id="searchInput" placeholder="搜索文件名或设备...">
+                <input type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="搜索文件名或设备...">
               </div>
             </div>
           </div>
@@ -205,8 +216,8 @@
           <div class="file-list" id="fileList">
             <div class="empty-state" id="filesEmptyState">
               <div class="empty-icon">📥</div>
-              <div class="empty-title">暂无同步文件</div>
-              <div class="empty-sub">用手机扫码打开此页面后，选择照片或文件上传，电脑端会实时收到并保存。</div>
+              <div class="empty-title" data-i18n="emptyFilesTitle">暂无同步文件</div>
+              <div class="empty-sub" data-i18n="emptyFilesSub">用手机扫码打开此页面后，选择照片或文件上传，电脑端会实时收到并保存。</div>
             </div>
           </div>
         </section>
@@ -214,11 +225,11 @@
         <!-- 文字/链接记录 -->
         <section class="card texts-card" id="textsCard">
           <div class="card-header">
-            <h2>文字与链接记录 <span class="count-badge" id="textsTotalCount">0</span></h2>
+            <h2><span data-i18n="textsTitle">文字与链接记录</span> <span class="count-badge" id="textsTotalCount">0</span></h2>
           </div>
           <div class="text-list" id="textList">
             <div class="empty-state compact" id="textsEmptyState">
-              <span>暂无文字记录，在左侧输入框发送即可在手机和电脑间秒传文本。</span>
+              <span data-i18n="emptyTexts">暂无文字记录，在左侧输入框发送即可在手机和电脑间秒传文本。</span>
             </div>
           </div>
         </section>
@@ -234,12 +245,12 @@
           <h3 id="previewTitle">文件预览</h3>
           <span class="modal-meta" id="previewMeta"></span>
         </div>
-        <button type="button" class="icon-btn" id="closePreviewBtn" aria-label="关闭预览">✕</button>
+        <button type="button" class="icon-btn" id="closePreviewBtn" aria-label="Close">✕</button>
       </div>
       <div class="modal-body" id="previewBody"></div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary btn-sm hidden" id="previewRevealBtn">📂 在文件夹中定位</button>
-        <a class="btn btn-primary btn-sm" id="previewDownloadBtn" href="#" download>⬇ 下载文件</a>
+        <button type="button" class="btn btn-secondary btn-sm hidden" id="previewRevealBtn" data-i18n="previewRevealBtn">📂 在文件夹中定位</button>
+        <a class="btn btn-primary btn-sm" id="previewDownloadBtn" href="#" download data-i18n="previewDownloadBtn">⬇ 下载文件</a>
       </div>
     </div>
   </div>

@@ -1,8 +1,271 @@
 (function () {
   'use strict';
 
+  const I18N = {
+    zh: {
+      pageTitle: '局域网快传 · LAN Drop',
+      brandTitle: '局域网快传',
+      connectingService: '正在连接服务...',
+      localPcPrefix: '本机电脑端 · ',
+      connectedPcPrefix: '已连接电脑 · ',
+      sseStatusTitle: '实时同步状态',
+      statusConnecting: '连接中',
+      statusOnline: '实时已连接',
+      statusOffline: '重连中...',
+      onlineClientsCount: '· {n} 台在线',
+      langAutoOpt: '🌐 自动 (IP)',
+      deviceBtnTitle: '修改当前设备显示名称',
+      defaultDevice: '本设备',
+      myDeviceFallback: '我的设备',
+      unknownDevice: '未知设备',
+      pcLocalFolder: '电脑本地目录',
+      soundBtnTitle: '切换新文件提示音',
+      soundOnTitle: '提示音：已开启',
+      soundOffTitle: '提示音：已静音',
+      themeBtnTitle: '切换深浅色主题',
+      wechatBanner: '当前在微信内置浏览器中打开，上传文件可直接使用；如需下载保存文件至手机本地，建议点击右上角「···」选择在系统浏览器打开。',
+      sendFilesTitle: '发送文件',
+      sendFilesChip: '支持大视频 · 原画无压缩',
+      dropTitlePhone: '选择手机上的照片、视频或文件',
+      dropSubPhone: '直传电脑接收目录 · 保持页面开启直到传输完成',
+      dropTitlePc: '拖放或选择电脑文件发给手机',
+      dropSubPc: '上传后手机刷新或实时列表即可下载预览',
+      pickMediaBtn: '🖼️ 选照片 / 视频',
+      pickAnyFileBtn: '📁 选任意文件',
+      clearDoneBtn: '清除已完成',
+      sendTextTitle: '快传文字 / 链接',
+      sendTextChip: '即时同步剪贴板',
+      textInputPlaceholder: '输入或粘贴要发给电脑/手机的文字、网址、口令...',
+      sendTextBtn: '发送文字',
+      qrTitle: '手机扫码连接',
+      expandQr: '展开二维码',
+      collapseQr: '收起二维码',
+      copyBtn: '复制',
+      lanAdapterLabel: '局域网网卡：',
+      noAdapterOption: '{ip} (未检测到局域网网卡)',
+      recommendedTag: ' [推荐]',
+      refreshGeoTitle: '重新检测公网 IP',
+      geoChecking: '正在检测公网 IP 语言...',
+      geoDetected: '公网 IP: {ip} ({country}) · 自动{langLabel}',
+      geoOfflineFallback: '未检测到公网 IP · 已按浏览器语言显示',
+      langNameZh: '中文',
+      langNameEn: '英文',
+      qrTipsHtml: '手机与电脑连接<strong>同一个 Wi-Fi</strong>，用 iPhone 相机、安卓相机或微信扫一扫即可打开。',
+      troubleshootSummary: '手机扫不出来或打不开？点此排查',
+      troubleshoot1: '确认手机和电脑在同一局域网（未开启隔离的访客 Wi-Fi）。',
+      troubleshoot2Html: '若上方下拉有多个 IP，可切换尝试 <code>192.168.x.x</code> 开头的 Wi-Fi 地址。',
+      troubleshoot3Html: '若电脑开启了防火墙拦截，请右键运行目录中的 <code>配置防火墙放行.bat</code>。',
+      pcDirTitle: '电脑接收目录',
+      localControlChip: '本机控制',
+      saveDirLabel: '已接收文件自动保存至：',
+      openFolderBtn: '📂 打开接收文件夹',
+      pickFolderBtn: '更改目录',
+      editFolderBtn: '手动输入',
+      editFolderTitle: '手动输入路径',
+      autoDownloadLabel: '新文件自动触发浏览器下载',
+      autoDownloadNote: '文件默认已直接写入上方电脑目录，通常无需再重复触发浏览器下载。',
+      markAllReadBtn: '全部标为已读',
+      syncedFilesTitle: '已同步文件',
+      refreshSyncBtn: '↻ 刷新同步',
+      refreshSyncTitle: '与电脑接收目录重新同步',
+      filterAll: '全部',
+      filterImage: '图片',
+      filterVideo: '视频',
+      filterDoc: '文档',
+      filterOther: '其他',
+      searchPlaceholder: '搜索文件名或设备...',
+      emptyFilesTitle: '暂无同步文件',
+      emptyFilesSub: '用手机扫码打开此页面后，选择照片或文件上传，电脑端会实时收到并保存。',
+      textsTitle: '文字与链接记录',
+      emptyTexts: '暂无文字记录，在左侧输入框发送即可在手机和电脑间秒传文本。',
+      previewRevealBtn: '📂 在文件夹中定位',
+      previewDownloadBtn: '⬇ 下载文件',
+      fileFallbackName: '文件_{n}',
+      toastNewFile: '收到新文件：{name}',
+      toastNewText: '收到一条新文字消息',
+      toastUploadDone: '上传完成，已同步到电脑',
+      toastUploadFail: '上传失败 ({status})',
+      toastNetError: '网络连接中断',
+      toastCopyOk: '已复制到剪贴板',
+      toastCopyFail: '复制失败，请长按手动选择',
+      toastLanCopied: '局域网地址已复制',
+      toastLanCopyFail: '复制失败，请手动选中复制',
+      toastTextSynced: '文字已同步',
+      toastDirSynced: '已与电脑目录同步',
+      toastDirUpdated: '接收目录已更新',
+      toastPickingFolder: '正在打开系统目录选择窗口...',
+      toastAutoDlOn: '已开启新文件自动浏览器下载',
+      toastAutoDlOff: '已关闭自动浏览器下载',
+      toastDeleted: '已删除 {name}',
+      toastInitFail: '初始化连接失败: {msg}',
+      toastWechatDlTip: '若微信内无法保存，请点击右上角在系统浏览器打开下载',
+      toastGeoRefreshed: '已根据公网 IP ({country}) 切换为{langLabel}',
+      toastGeoUnavailable: '未获取到公网 IP，保留当前语言设置',
+      promptDeviceName: '设置当前设备显示名称（方便电脑端区分手机）：',
+      promptSaveDir: '请输入电脑端文件接收保存路径：',
+      confirmDeleteFile: '确定删除文件 "{name}" 吗？（将同时从电脑接收目录删除）',
+      queueUploading: '正在上传 {done} / {total}',
+      queueDone: '已完成 {done} / {total}',
+      queueCancel: '取消',
+      queueRetry: '重试',
+      queueStatusDone: '已同步 · {size}',
+      queueStatusPending: '排队等待 · {size}',
+      queueStatusCancelled: '已取消',
+      queueStatusError: '上传失败',
+      incomingFrom: '⬇️ 正在接收 [{device}]: {name}',
+      unreadBanner: '✨ 新收到 {count} 个文件，已自动保存到电脑接收目录',
+      badgeNew: '新收到',
+      btnPreview: '预览',
+      btnReveal: '定位',
+      btnRevealTitle: '在电脑文件夹中选中此文件',
+      btnDownload: '下载',
+      btnDelete: '删除',
+      previewTextLoading: '加载文本中...',
+      previewTextFail: '文本加载失败，请点击下方下载。',
+      previewUnsupportedTitle: '{ext} 文件暂不支持浏览器内直接预览',
+      previewUnsupportedPc: '已保存在电脑接收目录中，可点击下方「在文件夹中定位」用系统应用打开。',
+      previewUnsupportedMobile: '请点击下方「下载文件」后使用手机对应应用打开。',
+      reqFail: '请求失败 ({status})'
+    },
+    en: {
+      pageTitle: 'LAN Drop · Local File Transfer',
+      brandTitle: 'LAN Drop',
+      connectingService: 'Connecting to service...',
+      localPcPrefix: 'Local PC · ',
+      connectedPcPrefix: 'Connected PC · ',
+      sseStatusTitle: 'Real-time sync status',
+      statusConnecting: 'Connecting',
+      statusOnline: 'Live Connected',
+      statusOffline: 'Reconnecting...',
+      onlineClientsCount: '· {n} online',
+      langAutoOpt: '🌐 Auto (IP)',
+      deviceBtnTitle: 'Rename this device',
+      defaultDevice: 'This Device',
+      myDeviceFallback: 'My Device',
+      unknownDevice: 'Unknown Device',
+      pcLocalFolder: 'Local PC Folder',
+      soundBtnTitle: 'Toggle notification chime',
+      soundOnTitle: 'Sound: On',
+      soundOffTitle: 'Sound: Muted',
+      themeBtnTitle: 'Toggle light/dark theme',
+      wechatBanner: 'Opened inside WeChat browser: uploads work normally. To save downloaded files to your phone, tap "···" at the top-right and open in your system browser.',
+      sendFilesTitle: 'Send Files',
+      sendFilesChip: 'Large Videos · Lossless',
+      dropTitlePhone: 'Select photos, videos, or files on your phone',
+      dropSubPhone: 'Direct upload to PC folder · Keep this page open until complete',
+      dropTitlePc: 'Drop or select PC files to send to phone',
+      dropSubPc: 'Phones can preview and download immediately once uploaded',
+      pickMediaBtn: '🖼️ Photos / Videos',
+      pickAnyFileBtn: '📁 Any Files',
+      clearDoneBtn: 'Clear Done',
+      sendTextTitle: 'Quick Text / Links',
+      sendTextChip: 'Instant Clipboard Sync',
+      textInputPlaceholder: 'Type or paste text, URLs, or codes to share...',
+      sendTextBtn: 'Send Text',
+      qrTitle: 'Scan QR on Phone',
+      expandQr: 'Show QR Code',
+      collapseQr: 'Hide QR Code',
+      copyBtn: 'Copy',
+      lanAdapterLabel: 'LAN Adapter:',
+      noAdapterOption: '{ip} (No LAN adapter detected)',
+      recommendedTag: ' [Recommended]',
+      refreshGeoTitle: 'Re-detect public IP',
+      geoChecking: 'Detecting language via public IP...',
+      geoDetected: 'Public IP: {ip} ({country}) · Auto {langLabel}',
+      geoOfflineFallback: 'No public IP detected · Using browser language',
+      langNameZh: 'Chinese',
+      langNameEn: 'English',
+      qrTipsHtml: 'Connect phone and PC to the <strong>same Wi-Fi</strong>, then scan with iPhone Camera, Android Camera, or WeChat.',
+      troubleshootSummary: 'Cannot scan or open on phone? Troubleshoot',
+      troubleshoot1: 'Ensure your phone and PC are on the same LAN (not an isolated guest Wi-Fi).',
+      troubleshoot2Html: 'If multiple IPs are listed above, try switching to a Wi-Fi IP starting with <code>192.168.x.x</code>.',
+      troubleshoot3Html: 'If Windows Firewall blocks connections, right-click <code>配置防火墙放行.bat</code> and run as Administrator.',
+      pcDirTitle: 'PC Receive Folder',
+      localControlChip: 'Local Control',
+      saveDirLabel: 'Incoming files are auto-saved to:',
+      openFolderBtn: '📂 Open Folder',
+      pickFolderBtn: 'Change Folder',
+      editFolderBtn: 'Enter Path',
+      editFolderTitle: 'Enter path manually',
+      autoDownloadLabel: 'Auto-trigger browser download for new files',
+      autoDownloadNote: 'Files are already saved directly to the PC folder above, so browser download is usually unnecessary.',
+      markAllReadBtn: 'Mark All Read',
+      syncedFilesTitle: 'Synced Files',
+      refreshSyncBtn: '↻ Refresh',
+      refreshSyncTitle: 'Re-sync with PC receive folder',
+      filterAll: 'All',
+      filterImage: 'Images',
+      filterVideo: 'Videos',
+      filterDoc: 'Docs',
+      filterOther: 'Other',
+      searchPlaceholder: 'Search filename or device...',
+      emptyFilesTitle: 'No synced files yet',
+      emptyFilesSub: 'Scan the QR code on your phone and pick photos or files to upload directly to your PC.',
+      textsTitle: 'Shared Text & Links',
+      emptyTexts: 'No shared text yet. Send a snippet on the left to sync instantly between phone and PC.',
+      previewRevealBtn: '📂 Reveal in Folder',
+      previewDownloadBtn: '⬇ Download',
+      fileFallbackName: 'file_{n}',
+      toastNewFile: 'New file received: {name}',
+      toastNewText: 'New text message received',
+      toastUploadDone: 'Upload complete, synced to PC',
+      toastUploadFail: 'Upload failed ({status})',
+      toastNetError: 'Network connection interrupted',
+      toastCopyOk: 'Copied to clipboard',
+      toastCopyFail: 'Copy failed, please select manually',
+      toastLanCopied: 'LAN URL copied',
+      toastLanCopyFail: 'Copy failed, please copy manually',
+      toastTextSynced: 'Text synced',
+      toastDirSynced: 'Synced with PC folder',
+      toastDirUpdated: 'Receive folder updated',
+      toastPickingFolder: 'Opening system folder picker...',
+      toastAutoDlOn: 'Auto browser download enabled',
+      toastAutoDlOff: 'Auto browser download disabled',
+      toastDeleted: 'Deleted {name}',
+      toastInitFail: 'Failed to initialize: {msg}',
+      toastWechatDlTip: 'If WeChat blocks saving, tap top-right menu and open in your system browser',
+      toastGeoRefreshed: 'Switched to {langLabel} based on public IP ({country})',
+      toastGeoUnavailable: 'Public IP unavailable, keeping current language',
+      promptDeviceName: 'Set device display name (helps identify devices on PC):',
+      promptSaveDir: 'Enter the PC receive folder path:',
+      confirmDeleteFile: 'Delete "{name}"? (This will also remove it from the PC receive folder)',
+      queueUploading: 'Uploading {done} / {total}',
+      queueDone: 'Completed {done} / {total}',
+      queueCancel: 'Cancel',
+      queueRetry: 'Retry',
+      queueStatusDone: 'Synced · {size}',
+      queueStatusPending: 'Queued · {size}',
+      queueStatusCancelled: 'Cancelled',
+      queueStatusError: 'Upload failed',
+      incomingFrom: '⬇️ Receiving [{device}]: {name}',
+      unreadBanner: '✨ {count} new file(s) received and saved to PC folder',
+      badgeNew: 'NEW',
+      btnPreview: 'Preview',
+      btnReveal: 'Reveal',
+      btnRevealTitle: 'Select this file in PC Explorer',
+      btnDownload: 'Download',
+      btnDelete: 'Delete',
+      previewTextLoading: 'Loading text...',
+      previewTextFail: 'Failed to load text. Please download the file below.',
+      previewUnsupportedTitle: '{ext} cannot be previewed directly in the browser',
+      previewUnsupportedPc: 'Saved in your PC folder. Click "Reveal in Folder" below to open it with a desktop app.',
+      previewUnsupportedMobile: 'Click "Download" below to open it with an app on your phone.',
+      reqFail: 'Request failed ({status})'
+    }
+  };
+
+  const DEVICE_LABEL_EN = {
+    '未知设备': 'Unknown Device',
+    '电脑本地目录': 'Local PC Folder',
+    'Android 手机': 'Android Phone',
+    'Windows 电脑': 'Windows PC',
+    'Linux 设备': 'Linux Device',
+    '浏览器设备': 'Browser Device'
+  };
+
   const state = {
     info: null,
+    geo: null,
     files: [],
     texts: [],
     remoteUploads: new Map(),
@@ -13,8 +276,11 @@
     search: '',
     deviceName: localStorage.getItem('landrop_device_name') || '',
     theme: localStorage.getItem('landrop_theme') || 'light',
+    langMode: localStorage.getItem('landrop_lang_mode') || 'auto',
+    activeLang: 'zh',
     soundEnabled: true,
     sse: null,
+    sseState: 'connecting',
     hasConnectedOnce: false,
     audioCtx: null
   };
@@ -28,12 +294,14 @@
   function initElements() {
     const ids = [
       'hostLabel', 'sseStatusPill', 'sseStatusText', 'clientCountBadge',
+      'langSelect', 'langOptAuto',
       'deviceNameBtn', 'deviceNameLabel', 'soundToggleBtn', 'soundIcon',
       'themeToggleBtn', 'themeIcon', 'wechatBanner', 'dropZone',
       'dropZoneTitle', 'dropZoneSub', 'mediaInput', 'fileInput',
       'uploadQueueBox', 'queueSummaryText', 'clearDoneQueueBtn', 'uploadQueueList',
       'textSendForm', 'textSendInput', 'qrCard', 'toggleQrMobileBtn', 'qrBody',
       'qrImage', 'lanUrlText', 'copyUrlBtn', 'ifaceSelectWrap', 'ifaceSelect',
+      'geoStatusRow', 'geoStatusText', 'refreshGeoBtn',
       'pcSettingsCard', 'saveDirText', 'openFolderBtn', 'pickFolderBtn',
       'editFolderBtn', 'autoDownloadToggle', 'liveSection', 'liveIncomingList',
       'unreadBanner', 'unreadBannerText', 'markAllReadBtn', 'filesTotalCount',
@@ -45,6 +313,130 @@
     ids.forEach((id) => {
       els[id] = $(id);
     });
+  }
+
+  // =========================================================================
+  // i18n & Public IP Language Resolution
+  // =========================================================================
+
+  function resolveLanguage() {
+    if (state.langMode === 'zh' || state.langMode === 'en') {
+      return state.langMode;
+    }
+    if (state.geo && state.geo.detected && (state.geo.language === 'zh' || state.geo.language === 'en')) {
+      return state.geo.language;
+    }
+    const navLang = (navigator.language || (navigator.languages && navigator.languages[0]) || '').toLowerCase();
+    if (navLang) {
+      return navLang.startsWith('zh') ? 'zh' : 'en';
+    }
+    if (state.info && (state.info.acceptLanguage === 'zh' || state.info.acceptLanguage === 'en')) {
+      return state.info.acceptLanguage;
+    }
+    return 'zh';
+  }
+
+  function t(key, vars) {
+    const dict = I18N[state.activeLang] || I18N.zh;
+    let str = dict[key];
+    if (str === undefined) {
+      str = I18N.zh[key] || key;
+    }
+    if (vars) {
+      Object.keys(vars).forEach((k) => {
+        str = str.split('{' + k + '}').join(String(vars[k]));
+      });
+    }
+    return str;
+  }
+
+  function formatDeviceLabel(raw) {
+    if (!raw) return t('unknownDevice');
+    if (state.activeLang === 'en' && DEVICE_LABEL_EN[raw]) {
+      return DEVICE_LABEL_EN[raw];
+    }
+    return raw;
+  }
+
+  function applyLanguage() {
+    state.activeLang = resolveLanguage();
+    document.documentElement.lang = state.activeLang === 'zh' ? 'zh-CN' : 'en';
+    document.title = t('pageTitle');
+
+    if (els.langSelect) {
+      els.langSelect.value = state.langMode;
+    }
+    if (els.langOptAuto) {
+      els.langOptAuto.textContent = t('langAutoOpt');
+    }
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (key) el.textContent = t(key);
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-html');
+      if (key) el.innerHTML = t(key);
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (key) el.placeholder = t(key);
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-title');
+      if (key) el.title = t(key);
+    });
+
+    if (els.toggleQrMobileBtn) {
+      const collapsed = els.qrBody.classList.contains('collapsed');
+      els.toggleQrMobileBtn.textContent = collapsed ? t('expandQr') : t('collapseQr');
+    }
+
+    applySoundUi();
+    renderDeviceName();
+    setSseUi(state.sseState);
+    renderHostAndDropLabels();
+    renderGeoStatus();
+    if (state.info) {
+      updateClientCount(state.info.onlineClients);
+      renderInterfaces(state.info, true);
+    }
+    renderQueue();
+    renderAll();
+  }
+
+  function renderHostAndDropLabels() {
+    if (!state.info) {
+      els.hostLabel.textContent = t('connectingService');
+      return;
+    }
+    els.hostLabel.textContent = (state.info.isLocalPc ? t('localPcPrefix') : t('connectedPcPrefix')) + state.info.hostname;
+    if (state.info.isLocalPc) {
+      els.dropZoneTitle.textContent = t('dropTitlePc');
+      els.dropZoneSub.textContent = t('dropSubPc');
+    } else {
+      els.dropZoneTitle.textContent = t('dropTitlePhone');
+      els.dropZoneSub.textContent = t('dropSubPhone');
+    }
+  }
+
+  function renderGeoStatus() {
+    if (!els.geoStatusText) return;
+    if (!state.geo) {
+      els.geoStatusText.textContent = t('geoChecking');
+      return;
+    }
+    if (state.geo.detected) {
+      const langLabel = state.geo.language === 'zh' ? t('langNameZh') : t('langNameEn');
+      const countryStr = state.geo.countryCode || state.geo.country || '?';
+      els.geoStatusText.textContent = t('geoDetected', {
+        ip: state.geo.ip || '-',
+        country: countryStr,
+        langLabel: langLabel
+      });
+    } else {
+      els.geoStatusText.textContent = t('geoOfflineFallback');
+    }
   }
 
   // =========================================================================
@@ -60,7 +452,7 @@
 
   function applySoundUi() {
     els.soundIcon.textContent = state.soundEnabled ? '🔔' : '🔕';
-    els.soundToggleBtn.title = state.soundEnabled ? '提示音：已开启' : '提示音：已静音';
+    els.soundToggleBtn.title = state.soundEnabled ? t('soundOnTitle') : t('soundOffTitle');
   }
 
   function playChime() {
@@ -102,9 +494,9 @@
       return state.deviceName.trim();
     }
     if (state.info && state.info.detectedDevice) {
-      return state.info.detectedDevice;
+      return formatDeviceLabel(state.info.detectedDevice);
     }
-    return '我的设备';
+    return t('myDeviceFallback');
   }
 
   function renderDeviceName() {
@@ -119,7 +511,7 @@
     const resp = await fetch(url, options);
     const data = await resp.json().catch(() => ({}));
     if (!resp.ok) {
-      throw new Error(data.error || ('请求失败 (' + resp.status + ')'));
+      throw new Error(data.error || t('reqFail', { status: resp.status }));
     }
     return data;
   }
@@ -146,7 +538,7 @@
         const ok = document.execCommand('copy');
         document.body.removeChild(ta);
         if (ok) resolve();
-        else reject(new Error('复制失败'));
+        else reject(new Error('copy failed'));
       } catch (err) {
         document.body.removeChild(ta);
         reject(err);
@@ -171,12 +563,8 @@
   async function loadInfo() {
     const info = await apiJson('/api/info');
     state.info = info;
+    state.geo = info.geo || null;
     state.soundEnabled = info.soundEnabled !== false;
-    applySoundUi();
-    renderDeviceName();
-
-    els.hostLabel.textContent = (info.isLocalPc ? '本机电脑端 · ' : '已连接电脑 · ') + info.hostname;
-    updateClientCount(info.onlineClients);
 
     if (info.isWeChat) {
       els.wechatBanner.classList.remove('hidden');
@@ -187,31 +575,28 @@
       els.saveDirText.textContent = info.saveDir;
       els.saveDirText.title = info.saveDir;
       els.autoDownloadToggle.checked = !!info.autoDownloadOnPc;
-      els.dropZoneTitle.textContent = '拖放或选择电脑文件发给手机';
-      els.dropZoneSub.textContent = '上传后手机刷新或实时列表即可下载预览';
     } else {
       els.pcSettingsCard.classList.add('hidden');
-      els.dropZoneTitle.textContent = '选择手机上的照片、视频或文件';
-      els.dropZoneSub.textContent = '直传电脑接收目录 · 保持页面开启直到传输完成';
     }
 
-    renderInterfaces(info);
+    applyLanguage();
   }
 
-  function renderInterfaces(info) {
+  function renderInterfaces(info, preserveSelection) {
     const ifaces = info.interfaces || [];
+    const prevValue = preserveSelection ? els.ifaceSelect.value : '';
     els.ifaceSelect.innerHTML = '';
 
     if (ifaces.length === 0) {
       const opt = document.createElement('option');
       opt.value = info.recommendedIp || '127.0.0.1';
-      opt.textContent = opt.value + ' (未检测到局域网网卡)';
+      opt.textContent = t('noAdapterOption', { ip: opt.value });
       els.ifaceSelect.appendChild(opt);
     } else {
       ifaces.forEach((iface) => {
         const opt = document.createElement('option');
         opt.value = iface.ip;
-        const tag = iface.recommended ? ' [推荐]' : '';
+        const tag = iface.recommended ? t('recommendedTag') : '';
         opt.textContent = iface.ip + ' · ' + (iface.displayName || iface.name) + tag;
         els.ifaceSelect.appendChild(opt);
       });
@@ -219,9 +604,14 @@
 
     const currentUrlHost = window.location.hostname;
     const matched = ifaces.find((i) => i.ip === currentUrlHost);
-    const initialIp = matched ? matched.ip : (info.recommendedIp || '127.0.0.1');
+    let initialIp = matched ? matched.ip : (info.recommendedIp || '127.0.0.1');
+    if (preserveSelection && prevValue && ifaces.some((i) => i.ip === prevValue)) {
+      initialIp = prevValue;
+    }
     els.ifaceSelect.value = initialIp;
-    updateQrTarget(initialIp, info.port);
+    if (!preserveSelection) {
+      updateQrTarget(initialIp, info.port);
+    }
   }
 
   function updateQrTarget(ip, port) {
@@ -232,7 +622,10 @@
 
   function updateClientCount(count) {
     const n = Number(count) || 0;
-    els.clientCountBadge.textContent = n > 0 ? ('· ' + n + ' 台在线') : '';
+    if (state.info) {
+      state.info.onlineClients = n;
+    }
+    els.clientCountBadge.textContent = n > 0 ? t('onlineClientsCount', { n: n }) : '';
   }
 
   async function loadFilesAndTexts() {
@@ -277,6 +670,25 @@
       }
     });
 
+    es.addEventListener('geo_updated', (e) => {
+      const geo = safeJsonParse(e.data);
+      if (!geo) return;
+      const prevLang = state.activeLang;
+      state.geo = geo;
+      if (state.langMode === 'auto') {
+        applyLanguage();
+        if (geo.detected && state.activeLang !== prevLang) {
+          const langLabel = state.activeLang === 'zh' ? t('langNameZh') : t('langNameEn');
+          showToast(t('toastGeoRefreshed', {
+            country: geo.countryCode || geo.country || '-',
+            langLabel: langLabel
+          }), 'success');
+        }
+      } else {
+        renderGeoStatus();
+      }
+    });
+
     es.addEventListener('upload_progress', (e) => {
       const up = safeJsonParse(e.data);
       if (!up || !up.id) return;
@@ -308,7 +720,7 @@
       const fromMe = file.uploadId ? state.myUploadIds.has(file.uploadId) : false;
       if (!fromMe && state.info && state.info.isLocalPc && file.source === 'upload') {
         playChime();
-        showToast('收到新文件：' + file.originalName, 'success');
+        showToast(t('toastNewFile', { name: file.originalName }), 'success');
         if (state.info.autoDownloadOnPc) {
           triggerBrowserDownload(file);
         }
@@ -338,12 +750,12 @@
     es.addEventListener('text_added', (e) => {
       const item = safeJsonParse(e.data);
       if (!item || !item.id) return;
-      if (!state.texts.some((t) => t.id === item.id)) {
+      if (!state.texts.some((tItem) => tItem.id === item.id)) {
         state.texts.unshift(item);
         renderTexts();
         if (state.info && state.info.isLocalPc) {
           playChime();
-          showToast('收到一条新文字消息', 'success');
+          showToast(t('toastNewText'), 'success');
         }
       }
     });
@@ -351,7 +763,7 @@
     es.addEventListener('text_deleted', (e) => {
       const data = safeJsonParse(e.data);
       if (data && data.id) {
-        state.texts = state.texts.filter((t) => t.id !== data.id);
+        state.texts = state.texts.filter((tItem) => tItem.id !== data.id);
         renderTexts();
       }
     });
@@ -379,15 +791,16 @@
   }
 
   function setSseUi(status) {
+    state.sseState = status;
     els.sseStatusPill.classList.remove('online', 'offline');
     if (status === 'online') {
       els.sseStatusPill.classList.add('online');
-      els.sseStatusText.textContent = '实时已连接';
+      els.sseStatusText.textContent = t('statusOnline');
     } else if (status === 'offline') {
       els.sseStatusPill.classList.add('offline');
-      els.sseStatusText.textContent = '重连中...';
+      els.sseStatusText.textContent = t('statusOffline');
     } else {
-      els.sseStatusText.textContent = '连接中';
+      els.sseStatusText.textContent = t('statusConnecting');
     }
   }
 
@@ -421,12 +834,12 @@
       state.localQueue.push({
         id: id,
         file: file,
-        name: file.name || ('文件_' + (i + 1)),
+        name: file.name || t('fileFallbackName', { n: i + 1 }),
         size: file.size || 0,
         loaded: 0,
         percent: 0,
         speedBps: 0,
-        status: 'pending', // pending | uploading | done | error | cancelled
+        status: 'pending',
         error: '',
         xhr: null
       });
@@ -481,12 +894,12 @@
         }
         const remaining = state.localQueue.some((i) => i.status === 'pending');
         if (!remaining) {
-          showToast('上传完成，已同步到电脑', 'success');
+          showToast(t('toastUploadDone'), 'success');
         }
       } else {
         const errObj = safeJsonParse(xhr.responseText);
         next.status = 'error';
-        next.error = (errObj && errObj.error) ? errObj.error : ('上传失败 (' + xhr.status + ')');
+        next.error = (errObj && errObj.error) ? errObj.error : t('toastUploadFail', { status: xhr.status });
         showToast(next.name + ': ' + next.error, 'error');
       }
       renderQueue();
@@ -497,7 +910,7 @@
       state.isUploading = false;
       next.xhr = null;
       next.status = 'error';
-      next.error = '网络连接中断';
+      next.error = t('toastNetError');
       renderQueue();
       processUploadQueue();
     };
@@ -524,9 +937,9 @@
     const done = state.localQueue.filter((i) => i.status === 'done').length;
     const uploadingIdx = state.localQueue.findIndex((i) => i.status === 'uploading');
     if (uploadingIdx >= 0) {
-      els.queueSummaryText.textContent = '正在上传 ' + (done + 1) + ' / ' + total;
+      els.queueSummaryText.textContent = t('queueUploading', { done: done + 1, total: total });
     } else {
-      els.queueSummaryText.textContent = '已完成 ' + done + ' / ' + total;
+      els.queueSummaryText.textContent = t('queueDone', { done: done, total: total });
     }
 
     els.uploadQueueList.innerHTML = '';
@@ -547,7 +960,7 @@
         const cancelBtn = document.createElement('button');
         cancelBtn.type = 'button';
         cancelBtn.className = 'text-btn';
-        cancelBtn.textContent = '取消';
+        cancelBtn.textContent = t('queueCancel');
         cancelBtn.onclick = () => {
           if (item.xhr) {
             item.xhr.abort();
@@ -561,7 +974,7 @@
         const retryBtn = document.createElement('button');
         retryBtn.type = 'button';
         retryBtn.className = 'text-btn';
-        retryBtn.textContent = '重试';
+        retryBtn.textContent = t('queueRetry');
         retryBtn.onclick = () => {
           item.status = 'pending';
           item.error = '';
@@ -589,16 +1002,16 @@
       meta.className = 'queue-item-meta';
       const leftMeta = document.createElement('span');
       if (item.status === 'done') {
-        leftMeta.textContent = '已同步 · ' + formatBytes(item.size);
+        leftMeta.textContent = t('queueStatusDone', { size: formatBytes(item.size) });
       } else if (item.status === 'uploading') {
         leftMeta.textContent = formatBytes(item.loaded) + ' / ' + formatBytes(item.size)
           + ' · ' + formatSpeed(item.speedBps);
       } else if (item.status === 'pending') {
-        leftMeta.textContent = '排队等待 · ' + formatBytes(item.size);
+        leftMeta.textContent = t('queueStatusPending', { size: formatBytes(item.size) });
       } else if (item.status === 'cancelled') {
-        leftMeta.textContent = '已取消';
+        leftMeta.textContent = t('queueStatusCancelled');
       } else {
-        leftMeta.textContent = item.error || '上传失败';
+        leftMeta.textContent = item.error || t('queueStatusError');
       }
 
       const rightMeta = document.createElement('span');
@@ -639,7 +1052,10 @@
       const top = document.createElement('div');
       top.className = 'live-incoming-top';
       const title = document.createElement('span');
-      title.textContent = '⬇️ 正在接收 [' + (up.device || '手机') + ']: ' + up.name;
+      title.textContent = t('incomingFrom', {
+        device: formatDeviceLabel(up.device || ''),
+        name: up.name
+      });
       const pct = document.createElement('span');
       pct.textContent = (up.percent || 0) + '% · ' + formatSpeed(up.speedBps || 0);
       top.appendChild(title);
@@ -659,7 +1075,7 @@
 
     if (unreadCount > 0) {
       els.unreadBanner.classList.remove('hidden');
-      els.unreadBannerText.textContent = '✨ 新收到 ' + unreadCount + ' 个文件，已自动保存到电脑接收目录';
+      els.unreadBannerText.textContent = t('unreadBanner', { count: unreadCount });
     } else {
       els.unreadBanner.classList.add('hidden');
     }
@@ -674,7 +1090,8 @@
         return false;
       }
       if (kw) {
-        const hay = ((f.originalName || '') + ' ' + (f.device || '')).toLowerCase();
+        const devLabel = formatDeviceLabel(f.device || '');
+        const hay = ((f.originalName || '') + ' ' + (f.device || '') + ' ' + devLabel).toLowerCase();
         if (!hay.includes(kw)) return false;
       }
       return true;
@@ -725,7 +1142,7 @@
       if (file.isNew) {
         const badge = document.createElement('span');
         badge.className = 'new-badge';
-        badge.textContent = '新收到';
+        badge.textContent = t('badgeNew');
         nameRow.appendChild(badge);
       }
       info.appendChild(nameRow);
@@ -736,7 +1153,7 @@
       sizeSpan.textContent = formatBytes(file.size);
       const devSpan = document.createElement('span');
       devSpan.className = 'device-pill';
-      devSpan.textContent = file.device || '未知设备';
+      devSpan.textContent = file.source === 'pc_folder' ? t('pcLocalFolder') : formatDeviceLabel(file.device);
       const timeSpan = document.createElement('span');
       timeSpan.textContent = formatTime(file.uploadedAt);
       meta.appendChild(sizeSpan);
@@ -753,7 +1170,7 @@
       const previewBtn = document.createElement('button');
       previewBtn.type = 'button';
       previewBtn.className = 'btn btn-secondary btn-xs';
-      previewBtn.textContent = '预览';
+      previewBtn.textContent = t('btnPreview');
       previewBtn.onclick = () => openPreview(file);
       actions.appendChild(previewBtn);
 
@@ -761,8 +1178,8 @@
         const revealBtn = document.createElement('button');
         revealBtn.type = 'button';
         revealBtn.className = 'btn btn-secondary btn-xs';
-        revealBtn.textContent = '定位';
-        revealBtn.title = '在电脑文件夹中选中此文件';
+        revealBtn.textContent = t('btnReveal');
+        revealBtn.title = t('btnRevealTitle');
         revealBtn.onclick = () => revealFile(file);
         actions.appendChild(revealBtn);
       }
@@ -771,13 +1188,13 @@
       dlLink.className = 'btn btn-primary btn-xs';
       dlLink.href = '/api/files/' + encodeURIComponent(file.id) + '/content?download=1';
       dlLink.download = file.originalName;
-      dlLink.textContent = '下载';
+      dlLink.textContent = t('btnDownload');
       dlLink.onclick = () => {
         if (file.isNew) {
           markRead(file.id);
         }
         if (state.info && state.info.isWeChat) {
-          showToast('若微信内无法保存，请点击右上角在系统浏览器打开下载', '');
+          showToast(t('toastWechatDlTip'), '');
         }
       };
       actions.appendChild(dlLink);
@@ -785,7 +1202,7 @@
       const delBtn = document.createElement('button');
       delBtn.type = 'button';
       delBtn.className = 'btn btn-danger btn-xs';
-      delBtn.textContent = '删除';
+      delBtn.textContent = t('btnDelete');
       delBtn.onclick = () => deleteFile(file);
       actions.appendChild(delBtn);
 
@@ -817,7 +1234,7 @@
       footer.className = 'text-item-footer';
 
       const meta = document.createElement('span');
-      meta.textContent = (item.device || '设备') + ' · ' + formatTime(item.createdAt);
+      meta.textContent = formatDeviceLabel(item.device) + ' · ' + formatTime(item.createdAt);
       footer.appendChild(meta);
 
       const btns = document.createElement('div');
@@ -826,11 +1243,11 @@
       const copyBtn = document.createElement('button');
       copyBtn.type = 'button';
       copyBtn.className = 'btn btn-secondary btn-xs';
-      copyBtn.textContent = '复制';
+      copyBtn.textContent = t('copyBtn');
       copyBtn.onclick = () => {
         copyText(item.text).then(
-          () => showToast('已复制到剪贴板', 'success'),
-          () => showToast('复制失败，请长按手动选择', 'error')
+          () => showToast(t('toastCopyOk'), 'success'),
+          () => showToast(t('toastCopyFail'), 'error')
         );
       };
       btns.appendChild(copyBtn);
@@ -838,7 +1255,7 @@
       const delBtn = document.createElement('button');
       delBtn.type = 'button';
       delBtn.className = 'btn btn-danger btn-xs';
-      delBtn.textContent = '删除';
+      delBtn.textContent = t('btnDelete');
       delBtn.onclick = () => deleteText(item.id);
       btns.appendChild(delBtn);
 
@@ -880,7 +1297,9 @@
     }
 
     els.previewTitle.textContent = file.originalName;
-    els.previewMeta.textContent = formatBytes(file.size) + ' · ' + (file.device || '') + ' · ' + formatTime(file.uploadedAt);
+    els.previewMeta.textContent = formatBytes(file.size)
+      + ' · ' + formatDeviceLabel(file.device)
+      + ' · ' + formatTime(file.uploadedAt);
 
     const contentUrl = '/api/files/' + encodeURIComponent(file.id) + '/content';
     els.previewDownloadBtn.href = contentUrl + '?download=1';
@@ -919,7 +1338,7 @@
       els.previewBody.appendChild(iframe);
     } else if (['txt', 'md', 'csv', 'json', 'xml', 'log', 'html', 'css', 'js'].includes(ext) && file.size <= 2 * 1024 * 1024) {
       const pre = document.createElement('pre');
-      pre.textContent = '加载文本中...';
+      pre.textContent = t('previewTextLoading');
       els.previewBody.appendChild(pre);
       fetch(contentUrl)
         .then((r) => r.text())
@@ -927,7 +1346,7 @@
           pre.textContent = txt;
         })
         .catch(() => {
-          pre.textContent = '文本加载失败，请点击下方下载。';
+          pre.textContent = t('previewTextFail');
         });
     } else {
       const box = document.createElement('div');
@@ -937,12 +1356,12 @@
       icon.textContent = '📄';
       const title = document.createElement('div');
       title.className = 'empty-title';
-      title.textContent = getExtBadge(file.originalName) + ' 文件暂不支持浏览器内直接预览';
+      title.textContent = t('previewUnsupportedTitle', { ext: getExtBadge(file.originalName) });
       const sub = document.createElement('div');
       sub.className = 'empty-sub';
-      sub.textContent = state.info && state.info.isLocalPc
-        ? '已保存在电脑接收目录中，可点击下方「在文件夹中定位」用系统应用打开。'
-        : '请点击下方「下载文件」后使用手机对应应用打开。';
+      sub.textContent = (state.info && state.info.isLocalPc)
+        ? t('previewUnsupportedPc')
+        : t('previewUnsupportedMobile');
       box.appendChild(icon);
       box.appendChild(title);
       box.appendChild(sub);
@@ -978,14 +1397,14 @@
   }
 
   async function deleteFile(file) {
-    if (!window.confirm('确定删除文件 "' + file.originalName + '" 吗？（将同时从电脑接收目录删除）')) {
+    if (!window.confirm(t('confirmDeleteFile', { name: file.originalName }))) {
       return;
     }
     try {
       await apiJson('/api/files/' + encodeURIComponent(file.id), { method: 'DELETE' });
       state.files = state.files.filter((f) => f.id !== file.id);
       renderAll();
-      showToast('已删除 ' + file.originalName, '');
+      showToast(t('toastDeleted', { name: file.originalName }), '');
     } catch (err) {
       showToast(err.message, 'error');
     }
@@ -994,10 +1413,37 @@
   async function deleteText(id) {
     try {
       await apiJson('/api/texts/' + encodeURIComponent(id), { method: 'DELETE' });
-      state.texts = state.texts.filter((t) => t.id !== id);
+      state.texts = state.texts.filter((tItem) => tItem.id !== id);
       renderTexts();
     } catch (err) {
       showToast(err.message, 'error');
+    }
+  }
+
+  async function refreshGeo() {
+    if (els.geoStatusText) {
+      els.geoStatusText.textContent = t('geoChecking');
+    }
+    try {
+      const geo = await apiJson('/api/geo?refresh=1');
+      state.geo = geo;
+      if (state.langMode === 'auto') {
+        applyLanguage();
+      } else {
+        renderGeoStatus();
+      }
+      if (geo.detected) {
+        const langLabel = geo.language === 'zh' ? t('langNameZh') : t('langNameEn');
+        showToast(t('toastGeoRefreshed', {
+          country: geo.countryCode || geo.country || '-',
+          langLabel: langLabel
+        }), 'success');
+      } else {
+        showToast(t('toastGeoUnavailable'), '');
+      }
+    } catch (err) {
+      showToast(err.message, 'error');
+      renderGeoStatus();
     }
   }
 
@@ -1074,6 +1520,14 @@
   // =========================================================================
 
   function bindEvents() {
+    els.langSelect.onchange = () => {
+      state.langMode = els.langSelect.value || 'auto';
+      localStorage.setItem('landrop_lang_mode', state.langMode);
+      applyLanguage();
+    };
+
+    els.refreshGeoBtn.onclick = refreshGeo;
+
     els.themeToggleBtn.onclick = () => {
       applyTheme(state.theme === 'dark' ? 'light' : 'dark');
     };
@@ -1094,7 +1548,7 @@
     };
 
     els.deviceNameBtn.onclick = () => {
-      const next = window.prompt('设置当前设备显示名称（方便电脑端区分手机）：', getEffectiveDeviceName());
+      const next = window.prompt(t('promptDeviceName'), getEffectiveDeviceName());
       if (next !== null) {
         state.deviceName = next.trim();
         localStorage.setItem('landrop_device_name', state.deviceName);
@@ -1102,7 +1556,6 @@
       }
     };
 
-    // File pickers
     els.mediaInput.onchange = (e) => {
       enqueueFiles(e.target.files);
       e.target.value = '';
@@ -1112,7 +1565,6 @@
       e.target.value = '';
     };
 
-    // Drag & Drop
     ['dragenter', 'dragover'].forEach((evt) => {
       els.dropZone.addEventListener(evt, (e) => {
         e.preventDefault();
@@ -1138,7 +1590,6 @@
       renderQueue();
     };
 
-    // Text send
     els.textSendForm.onsubmit = async (e) => {
       e.preventDefault();
       const val = els.textSendInput.value.trim();
@@ -1150,17 +1601,16 @@
           body: JSON.stringify({ text: val, device: getEffectiveDeviceName() })
         });
         els.textSendInput.value = '';
-        if (created && created.id && !state.texts.some((t) => t.id === created.id)) {
+        if (created && created.id && !state.texts.some((tItem) => tItem.id === created.id)) {
           state.texts.unshift(created);
           renderTexts();
         }
-        showToast('文字已同步', 'success');
+        showToast(t('toastTextSynced'), 'success');
       } catch (err) {
         showToast(err.message, 'error');
       }
     };
 
-    // QR Controls
     els.ifaceSelect.onchange = () => {
       if (state.info) {
         updateQrTarget(els.ifaceSelect.value, state.info.port);
@@ -1169,22 +1619,19 @@
 
     els.copyUrlBtn.onclick = () => {
       copyText(els.lanUrlText.textContent).then(
-        () => showToast('局域网地址已复制', 'success'),
-        () => showToast('复制失败，请手动选中复制', 'error')
+        () => showToast(t('toastLanCopied'), 'success'),
+        () => showToast(t('toastLanCopyFail'), 'error')
       );
     };
 
-    // Mobile default collapse for QR card
     if (window.innerWidth < 960) {
       els.qrBody.classList.add('collapsed');
-      els.toggleQrMobileBtn.textContent = '展开二维码';
     }
     els.toggleQrMobileBtn.onclick = () => {
       const collapsed = els.qrBody.classList.toggle('collapsed');
-      els.toggleQrMobileBtn.textContent = collapsed ? '展开二维码' : '收起二维码';
+      els.toggleQrMobileBtn.textContent = collapsed ? t('expandQr') : t('collapseQr');
     };
 
-    // PC settings controls
     els.openFolderBtn.onclick = async () => {
       try {
         await apiJson('/api/open-folder', { method: 'POST' });
@@ -1195,7 +1642,7 @@
 
     els.pickFolderBtn.onclick = async () => {
       try {
-        showToast('正在打开系统目录选择窗口...', '');
+        showToast(t('toastPickingFolder'), '');
         const res = await apiJson('/api/pick-folder', { method: 'POST' });
         if (!res.cancelled && res.path) {
           await saveDirectoryPath(res.path);
@@ -1207,7 +1654,7 @@
 
     els.editFolderBtn.onclick = async () => {
       const current = state.info ? state.info.saveDir : '';
-      const next = window.prompt('请输入电脑端文件接收保存路径：', current);
+      const next = window.prompt(t('promptSaveDir'), current);
       if (next !== null && next.trim()) {
         await saveDirectoryPath(next.trim());
       }
@@ -1220,17 +1667,16 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ autoDownloadOnPc: els.autoDownloadToggle.checked })
         });
-        showToast(els.autoDownloadToggle.checked ? '已开启新文件自动浏览器下载' : '已关闭自动浏览器下载', 'success');
+        showToast(els.autoDownloadToggle.checked ? t('toastAutoDlOn') : t('toastAutoDlOff'), 'success');
       } catch (err) {
         showToast(err.message, 'error');
       }
     };
 
-    // Filter & Search & Refresh
     els.filterTabs.onclick = (e) => {
       const btn = e.target.closest('.tab');
       if (!btn) return;
-      els.filterTabs.querySelectorAll('.tab').forEach((t) => t.classList.remove('active'));
+      els.filterTabs.querySelectorAll('.tab').forEach((tab) => tab.classList.remove('active'));
       btn.classList.add('active');
       state.filter = btn.getAttribute('data-filter') || 'all';
       renderFiles();
@@ -1243,13 +1689,12 @@
 
     els.refreshBtn.onclick = () => {
       loadFilesAndTexts()
-        .then(() => showToast('已与电脑目录同步', 'success'))
+        .then(() => showToast(t('toastDirSynced'), 'success'))
         .catch((err) => showToast(err.message, 'error'));
     };
 
     els.markAllReadBtn.onclick = () => markRead(null);
 
-    // Preview Modal close
     els.closePreviewBtn.onclick = closePreview;
     els.previewModal.onclick = (e) => {
       if (e.target === els.previewModal) {
@@ -1276,7 +1721,7 @@
       els.saveDirText.textContent = res.saveDir;
       els.saveDirText.title = res.saveDir;
       await loadFilesAndTexts();
-      showToast('接收目录已更新', 'success');
+      showToast(t('toastDirUpdated'), 'success');
     } catch (err) {
       showToast(err.message, 'error');
     }
@@ -1289,13 +1734,14 @@
   async function boot() {
     initElements();
     applyTheme(state.theme);
+    applyLanguage();
     bindEvents();
     try {
       await loadInfo();
       await loadFilesAndTexts();
       connectSse();
     } catch (err) {
-      showToast('初始化连接失败: ' + err.message, 'error');
+      showToast(t('toastInitFail', { msg: err.message }), 'error');
       setSseUi('offline');
     }
   }
