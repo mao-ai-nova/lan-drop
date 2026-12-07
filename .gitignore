@@ -1,6 +1,9 @@
 # Build outputs
 build/
 *.class
+node_modules/
+dist/
+*.blockmap
 
 # Local runtime data & received user files
 received_files/

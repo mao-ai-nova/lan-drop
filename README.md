@@ -15,7 +15,15 @@
 
 ## 快速开始
 
-### 1. 启动服务（电脑端）
+### 方式一：Electron 桌面客户端（推荐 · 独立 Windows 应用）
+- **开发模式启动**：双击运行 **`启动Electron客户端.bat`**（或在终端运行 `npm install` 后执行 `npm start`）。
+- **打包独立 `.exe` 客户端**：运行 `npm run build:win`，将在 `dist\` 目录生成无需安装环境的 `LAN-Drop-Portable-1.0.0.exe`（便携单文件版）与 `dist\win-unpacked\LAN Drop.exe`。
+- **桌面原生特性**：内置独立后端无需配置 JDK、关闭窗口自动最小化到系统托盘、托盘右键快速打开接收目录/复制扫码地址、后台收到新文件弹出桌面通知、原生目录选择与文件夹定位。
+
+### 方式二：Java 轻量脚本版（无需 Node.js）
+双击运行文件夹中的 **`启动文件传输工具.bat`**。
+
+#### 1. 启动服务（电脑端）
 双击运行文件夹中的：
 - **`启动文件传输工具.bat`**
 
@@ -77,5 +85,6 @@ java "-Dfile.encoding=UTF-8" -cp build com.landrop.SelfTest
 - **Scan & Send**: Generates an offline SVG QR code locally and prioritizes real Wi-Fi/LAN adapters over virtual interfaces.
 - **Auto-Save to PC Folder**: Files uploaded from phones stream directly into the chosen Windows folder with collision-safe renaming and real-time SSE notifications.
 - **Bilingual (ZH / EN) with Public IP Auto-Detection**: Automatically switches between Chinese (`CN`/`HK`/`MO`/`TW`) and English (other regions) based on public IP geolocation, with instant manual toggle (`Auto (IP)` / `中文` / `English`) and browser-language fallback when offline.
-- **Quick Start**: Run `启动文件传输工具.bat` (or compile via `build.bat` and launch `java -Dfile.encoding=UTF-8 -cp build com.landrop.LanDropServer --open-browser`).
+- **Quick Start (Desktop App)**: Run `npm install && npm start` or `npm run build:win` to build a standalone Windows `.exe` with system tray, native folder picker, and desktop notifications.
+- **Quick Start (Java Edition)**: Run `启动文件传输工具.bat` (or compile via `build.bat` and launch `java -Dfile.encoding=UTF-8 -cp build com.landrop.LanDropServer --open-browser`).
 

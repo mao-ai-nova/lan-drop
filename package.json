@@ -1,0 +1,53 @@
+{
+  "name": "lan-drop",
+  "version": "1.0.0",
+  "description": "Zero-dependency LAN file transfer desktop app for Windows, iPhone, and Android",
+  "main": "electron/main.js",
+  "author": "wangyongmao",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node electron/selftest.js",
+    "smoke": "electron . --smoke-test",
+    "build:icon": "node electron/generate-icon.js",
+    "build:win": "node electron/generate-icon.js && electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.landrop.desktop",
+    "productName": "LAN Drop",
+    "asar": true,
+    "files": [
+      "electron/**/*",
+      "web/**/*",
+      "assets/**/*",
+      "package.json",
+      "!electron/selftest.js",
+      "!electron/generate-icon.js"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "LAN-Drop-Portable-${version}.exe"
+    }
+  }
+}
