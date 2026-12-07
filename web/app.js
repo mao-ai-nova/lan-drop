@@ -282,6 +282,7 @@
     sse: null,
     sseState: 'connecting',
     hasConnectedOnce: false,
+    selectedQrUrl: '',
     audioCtx: null
   };
 
@@ -609,15 +610,16 @@
       initialIp = prevValue;
     }
     els.ifaceSelect.value = initialIp;
-    if (!preserveSelection) {
-      updateQrTarget(initialIp, info.port);
-    }
+    updateQrTarget(initialIp, info.port);
   }
 
   function updateQrTarget(ip, port) {
     const url = 'http://' + ip + ':' + port;
     els.lanUrlText.textContent = url;
-    els.qrImage.src = '/api/qrcode?text=' + encodeURIComponent(url);
+    if (state.selectedQrUrl !== url) {
+      state.selectedQrUrl = url;
+      els.qrImage.src = '/api/qrcode?text=' + encodeURIComponent(url);
+    }
   }
 
   function updateClientCount(count) {
